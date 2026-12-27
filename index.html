@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9e6df">
+<title>Easy China Invoice</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Easy China">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="demarrage-iphone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="list">
+
+<aside class="pane list" aria-label="Documents">
+  <header class="brand">
+    <h1><img src="logo-app.png" alt="Easy China" width="138" height="67"></h1>
+    <button id="account" class="icon" aria-label="Compte et synchronisation"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+  </header>
+  <button id="sync" class="sync"><i></i><span></span></button>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="Client, numéro ou produit" aria-label="Rechercher un document"></label>
+  <fieldset class="seg" id="filter"><legend class="sr">Afficher</legend>
+    <label><input type="radio" name="flt" value="" checked><span>Tous</span></label>
+    <label><input type="radio" name="flt" value="PF"><span>Proformas</span></label>
+    <label><input type="radio" name="flt" value="FA"><span>Factures</span></label>
+  </fieldset>
+  <div id="list"></div>
+  <div class="dock"><button id="new" class="primary">Nouveau document</button></div>
+</aside>
+
+<main class="pane edit">
+  <header class="bar">
+    <button class="icon back" data-back aria-label="Retour aux documents"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div><h2 id="title"></h2><p id="num"></p></div>
+  </header>
+  <div class="scroll">
+    <fieldset class="seg" id="typeSeg"><legend class="sr">Type de document</legend>
+      <label><input type="radio" name="type" value="PF"><span>Proforma</span></label>
+      <label><input type="radio" name="type" value="FA"><span>Facture</span></label>
+    </fieldset>
+    <div class="form head">
+      <label class="cell wide">Client<input id="client" placeholder="Nom et téléphone" autocomplete="off"></label>
+      <label class="cell">Date<input id="date" type="date"></label>
+      <label class="cell">Devise<select id="cur"><option>FCFA</option><option>RMB</option><option>USD</option><option>EUR</option></select></label>
+    </div>
+    <h3>Produits</h3>
+    <div id="items"></div>
+    <button id="add" class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ajouter un produit</button>
+    <h3>Frais et remise</h3>
+    <div class="form fees">
+      <label class="cell">Transport<input id="ship" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+      <label class="cell">Autres frais<input id="other" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+      <label class="cell">Remise<input id="disc" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+    </div>
+  </div>
+  <footer class="dock total">
+    <p><span>Total</span><strong id="total" aria-live="polite"></strong></p>
+    <button id="see" class="plain">Aperçu</button>
+    <button id="save" class="primary">Enregistrer</button>
+  </footer>
+</main>
+
+<section class="pane view" aria-label="Aperçu du document">
+  <header class="bar">
+    <button class="icon back" data-back aria-label="Retour à la saisie"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <h2>Aperçu</h2>
+  </header>
+  <div class="scroll" id="desk"><article id="paper"></article></div>
+  <footer class="dock exports">
+    <button id="csv" class="plain">CSV</button>
+    <button id="xlsx" class="plain">Excel</button>
+    <button id="share" class="plain">Imprimer</button>
+    <button id="pdf" class="primary">Enregistrer le PDF</button>
+  </footer>
+</section>
+
+<dialog id="acct" aria-labelledby="acctT"><form id="acctF">
+  <h2 id="acctT">Compte et synchronisation</h2>
+  <p id="acctS"></p>
+  <div class="form">
+    <label class="cell wide">E-mail<input id="email" type="email" autocomplete="username" required></label>
+    <label class="cell wide">Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
+    <label class="cell wide">Adresse du projet Supabase<input id="url" type="url" placeholder="https://xxx.supabase.co" required></label>
+    <label class="cell wide">Clé publique (anon)<input id="key" autocomplete="off" required></label>
+  </div>
+  <p class="hint">N’entrez jamais la clé service_role.</p>
+  <p class="err" id="acctE" role="alert"></p>
+  <div class="acts"><button type="button" class="plain" data-close>Fermer</button><button id="login" class="primary">Se connecter</button></div>
+</form></dialog>
+
+<dialog id="leave" aria-labelledby="leaveT"><form method="dialog">
+  <h2 id="leaveT">Enregistrer les modifications&nbsp;?</h2>
+  <p>Ce document contient des changements qui ne sont pas encore enregistrés.</p>
+  <div class="acts stack"><button value="save" class="primary">Enregistrer</button><button value="drop" class="plain danger">Ne pas enregistrer</button><button value="stay" class="plain">Continuer la saisie</button></div>
+</form></dialog>
+
+<div id="toast" role="status"><span></span><button hidden></button></div>
+<script src="exceljs.min.js" defer></script>
+<script src="pdf.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+1. Hébergez ces fichiers sur un site HTTPS (Netlify, Cloudflare Pages, GitHub Pages).
+2. Synchronisation : créez un projet Supabase, exécutez supabase.sql, désactivez les inscriptions publiques,
+   créez un utilisateur par collaborateur et ajoutez-le dans members.
+3. Dans l'app : icône de compte en haut de la liste > URL, clé publique (jamais la clé service_role), e-mail, mot de passe.
+4. Téléphone : iPhone = Safari > Partager > Sur l'écran d'accueil ; Android = Chrome > Installer.
+Les photos sont compressées et enregistrées avec le document (pas dans Supabase Storage).
+Non inclus : logo, coordonnées de l'entreprise.
+
+Mise à jour d'une version déjà en ligne : remplacez tous les fichiers du site (style.css et archivo.woff2 sont nouveaux),
+puis fermez et rouvrez l'app deux fois. Les documents déjà enregistrés sont conservés.
+Police Archivo : licence dans archivo-LICENSE.txt.
+« Enregistrer le PDF » crée le fichier sur l'appareil (app installée sur iPhone : choisir « Enregistrer dans Fichiers »).
+Sur téléphone, « Partager » ouvre le menu de partage (WhatsApp, Mail). Sur ordinateur, « Imprimer » ouvre l'impression.
